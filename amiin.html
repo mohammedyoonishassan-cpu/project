@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electronic Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Electronic Shop</h2>
+
+    <label>Select Item</label>
+    <select id="item">
+        <option value="">-- Choose Item --</option>
+        <option value="Laptop">Laptop</option>
+        <option value="Phone">Phone</option>
+        <option value="Headphones">Headphones</option>
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+
+    <button onclick="calculateTotal()">Buy Now</button>
+
+    <div id="message" class="result"></div>
+</div>
+
+<script>
+    // Array of products
+    const products = [
+        { name: "Laptop", price: 800 },
+        { name: "Phone", price: 500 },
+        { name: "Headphones", price: 100 }
+    ];
+
+    function calculateTotal() {
+        const item = document.getElementById("item").value;
+        const quantity = document.getElementById("quantity").value;
+        const message = document.getElementById("message");
+
+        message.innerHTML = "";
+
+        // Input validation
+        if (item === "" || quantity === "" || quantity <= 0) {
+            message.innerHTML = "Please select an item and enter a valid quantity.";
+            message.className = "result error";
+            return;
+        }
+
+        // Find selected product
+        let selectedProduct;
+        for (let i = 0; i < products.length; i++) {
+            if (products[i].name === item) {
+                selectedProduct = products[i];
+                break;
+            }
+        }
+
+        // Calculate total
+        const total = selectedProduct.price * quantity;
+
+        // Display result dynamically
+        message.className = "result";
+        message.innerHTML = 
+            "Item: " + item + "<br>" +
+            "Quantity: " + quantity + "<br>" +
+            "Total Price: $" + total;
+    }
+</script>
+
+</body>
+</html>
